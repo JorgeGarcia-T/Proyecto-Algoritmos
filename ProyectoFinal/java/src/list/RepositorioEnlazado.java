@@ -1,0 +1,53 @@
+package list;
+
+import tad.Muestra;
+import tad.RepositorioMuestras;
+
+public class RepositorioEnlazado implements RepositorioMuestras {
+
+    private static class Nodo {
+        Muestra dato;
+        Nodo siguiente;
+
+        Nodo(Muestra dato) {
+            this.dato = dato;
+        }
+    }
+
+    private Nodo inicio;
+    private int cantidad;
+
+    @Override
+    public void insertar(Muestra m) {
+        // TODO pre: m != null y no existe m.getId(); post: cantidad' = cantidad + 1
+        throw new UnsupportedOperationException("TODO: insertar");
+    }
+
+    @Override
+    public boolean eliminar(int id) {
+        // TODO eliminar por id (inicio, medio, final); devolver false si no existe
+        throw new UnsupportedOperationException("TODO: eliminar");
+    }
+
+    @Override
+    public Muestra buscar(int id) {
+        // TODO recorrer nodos; devolver null si no existe
+        throw new UnsupportedOperationException("TODO: buscar");
+    }
+
+    @Override
+    public Muestra[] recorrer() {
+        // TODO devolver las muestras en orden de insercion
+        throw new UnsupportedOperationException("TODO: recorrer");
+    }
+
+    @Override
+    public int cantidad() {
+        return cantidad;
+    }
+
+    @Override
+    public boolean estaVacio() {
+        return cantidad == 0;
+    }
+}
