@@ -63,8 +63,37 @@ public class IndiceAbb {
     }
 
     public boolean eliminar(int id) {
-        // TODO casos: hoja, un hijo, dos hijos (sucesor inorden)
-        throw new UnsupportedOperationException("TODO: eliminar");
+        int antes = cantidad;
+        raiz = eliminar(raiz, id);
+        return cantidad < antes;
+    }
+
+    private Nodo eliminar(Nodo nodo, int id) {
+        if (nodo == null) {
+            return null;
+        }
+        if (id < nodo.clave) {
+            nodo.izq = eliminar(nodo.izq, id);
+        } else if (id > nodo.clave) {
+            nodo.der = eliminar(nodo.der, id);
+        } else {
+            if (nodo.izq == null) {            // hoja o solo hijo derecho
+                cantidad--;
+                return nodo.der;
+            }
+            if (nodo.der == null) {            // solo hijo izquierdo
+                cantidad--;
+                return nodo.izq;
+            }
+            Nodo sucesor = nodo.der;           // dos hijos: menor del subarbol derecho
+            while (sucesor.izq != null) {
+                sucesor = sucesor.izq;
+            }
+            nodo.clave = sucesor.clave;
+            nodo.valor = sucesor.valor;
+            nodo.der = eliminar(nodo.der, sucesor.clave);
+        }
+        return nodo;
     }
 
     public Prediccion[] recorridoInorden() {
