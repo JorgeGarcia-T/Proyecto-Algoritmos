@@ -20,8 +20,7 @@ public class RepositorioEnlazado implements RepositorioMuestras {
 
     @Override
     public void insertar(Muestra m) {
-        // TODO pre: m != null y no existe m.getId(); post: cantidad' = cantidad + 1
-        throw new UnsupportedOperationException("TODO: insertar");
+
         if (m == null) {
             throw new IllegalArgumentException("La muestra no puede ser null");
         }
@@ -42,8 +41,7 @@ public class RepositorioEnlazado implements RepositorioMuestras {
 
     @Override
     public boolean eliminar(int id) {
-        // TODO eliminar por id (inicio, medio, final); devolver false si no existe
-        throw new UnsupportedOperationException("TODO: eliminar");
+
         Nodo anterior = null;
          Nodo actual = inicio;
         while (actual != null && actual.dato.getId() != id) {
@@ -67,8 +65,7 @@ public class RepositorioEnlazado implements RepositorioMuestras {
 
     @Override
     public Muestra buscar(int id) {
-        // TODO recorrer nodos; devolver null si no existe
-        throw new UnsupportedOperationException("TODO: buscar");
+
         Nodo actual = inicio;
         while (actual != null) {
             if (actual.dato.getId() == id) {
@@ -84,8 +81,7 @@ public class RepositorioEnlazado implements RepositorioMuestras {
 
     @Override
     public Muestra[] recorrer() {
-        // TODO devolver las muestras en orden de insercion
-        throw new UnsupportedOperationException("TODO: recorrer");
+
         Muestra[] resultado = new Muestra[cantidad];
         Nodo actual = inicio;
         int i = 0;
