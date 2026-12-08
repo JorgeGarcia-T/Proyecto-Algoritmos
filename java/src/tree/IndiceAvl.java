@@ -21,23 +21,85 @@ public class IndiceAvl {
     private int cantidad;
 
     public void insertar(Prediccion p) {
-        // TODO insertar como ABB y rebalancear (factor de balance, rotaciones, alturas)
-        throw new UnsupportedOperationException("TODO: insertar");
+        if (p == null) {
+            throw new IllegalArgumentException("La prediccion no puede ser null");
+        }
+        raiz = insertar(raiz, p);
+    }
+
+    private Nodo insertar(Nodo nodo, Prediccion p) {
+        if (nodo == null) {
+            cantidad++;
+            return new Nodo(p.getId(), p);
+        }
+        if (p.getId() < nodo.clave) {
+            nodo.izq = insertar(nodo.izq, p);
+        } else if (p.getId() > nodo.clave) {
+            nodo.der = insertar(nodo.der, p);
+        } else {
+            throw new IllegalArgumentException("Ya existe una prediccion con id " + p.getId());
+        }
+        return rebalancear(nodo);
     }
 
     public Prediccion buscar(int id) {
-        // TODO devolver null si no existe
-        throw new UnsupportedOperationException("TODO: buscar");
+        Nodo actual = raiz;
+        while (actual != null) {
+            if (id == actual.clave) {
+                return actual.valor;
+            }
+            actual = id < actual.clave ? actual.izq : actual.der;
+        }
+        return null;
     }
 
     public boolean eliminar(int id) {
-        // TODO eliminar y rebalancear
-        throw new UnsupportedOperationException("TODO: eliminar");
+        int antes = cantidad;
+        raiz = eliminar(raiz, id);
+        return cantidad < antes;
+    }
+
+    private Nodo eliminar(Nodo nodo, int id) {
+        if (nodo == null) {
+            return null;
+        }
+        if (id < nodo.clave) {
+            nodo.izq = eliminar(nodo.izq, id);
+        } else if (id > nodo.clave) {
+            nodo.der = eliminar(nodo.der, id);
+        } else {
+            if (nodo.izq == null) {
+                cantidad--;
+                return nodo.der;
+            }
+            if (nodo.der == null) {
+                cantidad--;
+                return nodo.izq;
+            }
+            Nodo sucesor = nodo.der;
+            while (sucesor.izq != null) {
+                sucesor = sucesor.izq;
+            }
+            nodo.clave = sucesor.clave;
+            nodo.valor = sucesor.valor;
+            nodo.der = eliminar(nodo.der, sucesor.clave);
+        }
+        return rebalancear(nodo);
     }
 
     public Prediccion[] recorridoInorden() {
-        // TODO devolver predicciones ordenadas por id
-        throw new UnsupportedOperationException("TODO: recorridoInorden");
+        Prediccion[] resultado = new Prediccion[cantidad];
+        llenar(raiz, resultado, new int[] {0});
+        return resultado;
+    }
+
+    private void llenar(Nodo nodo, Prediccion[] destino, int[] posicion) {
+        if (nodo == null) {
+            return;
+        }
+        llenar(nodo.izq, destino, posicion);
+        destino[posicion[0]++] = nodo.valor;
+        llenar(nodo.der, destino, posicion);
     }
 
     public int altura() {
