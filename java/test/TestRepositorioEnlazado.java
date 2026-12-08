@@ -53,4 +53,3 @@ public class TestRepositorioEnlazado {
         Check.igual(1, repo.cantidad(), "reutilizable tras quedar vacio");
      }
     }
-}
