@@ -6,6 +6,8 @@ import stack_queue.ColaInferencia;
 import stack_queue.PilaHistorial;
 import tad.Prediccion;
 import tad.Solicitud;
+import tree.IndiceAbb;
+import tree.IndiceAvl;
 
 import java.io.IOException;
 
@@ -20,6 +22,8 @@ public class Main {
         Clasificador clasificador = ClasificadorOffline.cargar(rutaPredicciones, cola);
         PilaHistorial historial = new PilaHistorial();
         MatrizConfusion matriz = new MatrizConfusion(etiquetas.tamano());
+        IndiceAvl indiceAvl = new IndiceAvl();
+        IndiceAbb indiceAbb = new IndiceAbb();
 
         System.out.println("Solicitudes en cola: " + cola.tamano());
 
@@ -28,7 +32,8 @@ public class Main {
             Prediccion p = clasificador.clasificar(s);
             historial.apilar(p);
             matriz.registrar(p.getEtiquetaReal(), p.getEtiquetaPredicha());
-            // TODO integrar IndiceAvl: indiceAvl.insertar(p);
+            indiceAvl.insertar(p);
+            indiceAbb.insertar(p);
         }
 
         System.out.println("Procesadas: " + matriz.total());
@@ -41,6 +46,14 @@ public class Main {
             Prediccion p = ultimas[i];
             System.out.println("  " + p.getTexto() + " -> " + etiquetas.obtener(p.getEtiquetaPredicha())
                     + " (real: " + etiquetas.obtener(p.getEtiquetaReal()) + ")");
+        }
+
+        System.out.println("Indice por id (ids ascendentes: peor caso del ABB):");
+        System.out.println("  ABB: " + indiceAbb.cantidad() + " nodos, altura " + indiceAbb.altura());
+        System.out.println("  AVL: " + indiceAvl.cantidad() + " nodos, altura " + indiceAvl.altura());
+        Prediccion encontrada = indiceAvl.buscar(ultimas.length > 0 ? ultimas[0].getId() : 1);
+        if (encontrada != null) {
+            System.out.println("  buscar(" + encontrada.getId() + ") en el AVL -> " + encontrada);
         }
 
         System.out.println("Matriz de confusion (filas = real, columnas = predicho):");
