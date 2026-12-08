@@ -42,7 +42,7 @@ public class RepositorioEnlazado implements RepositorioMuestras {
              actual = actual.siguiente;
         }
         return null;
-        
+
 
     
     }
@@ -51,6 +51,14 @@ public class RepositorioEnlazado implements RepositorioMuestras {
     public Muestra[] recorrer() {
         // TODO devolver las muestras en orden de insercion
         throw new UnsupportedOperationException("TODO: recorrer");
+        Muestra[] resultado = new Muestra[cantidad];
+        Nodo actual = inicio;
+        int i = 0;
+        while (actual != null) {
+            resultado[i++] = actual.dato;
+            actual = actual.siguiente;
+        }
+        return resultado;
     }
 
     @Override
