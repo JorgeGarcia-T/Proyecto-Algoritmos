@@ -97,13 +97,29 @@ public class IndiceAbb {
     }
 
     public Prediccion[] recorridoInorden() {
-        // TODO devolver predicciones ordenadas por id
-        throw new UnsupportedOperationException("TODO: recorridoInorden");
+        Prediccion[] resultado = new Prediccion[cantidad];
+        llenar(raiz, resultado, new int[] {0});
+        return resultado;
+    }
+
+    private void llenar(Nodo nodo, Prediccion[] destino, int[] posicion) {
+        if (nodo == null) {
+            return;
+        }
+        llenar(nodo.izq, destino, posicion);
+        destino[posicion[0]++] = nodo.valor;
+        llenar(nodo.der, destino, posicion);
     }
 
     public int altura() {
-        // TODO altura del arbol (vacio = 0)
-        throw new UnsupportedOperationException("TODO: altura");
+        return altura(raiz);
+    }
+
+    private int altura(Nodo nodo) {
+        if (nodo == null) {
+            return 0;
+        }
+        return 1 + Math.max(altura(nodo.izq), altura(nodo.der));
     }
 
     public int cantidad() {
