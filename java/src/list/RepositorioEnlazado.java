@@ -44,6 +44,25 @@ public class RepositorioEnlazado implements RepositorioMuestras {
     public boolean eliminar(int id) {
         // TODO eliminar por id (inicio, medio, final); devolver false si no existe
         throw new UnsupportedOperationException("TODO: eliminar");
+        Nodo anterior = null;
+         Nodo actual = inicio;
+        while (actual != null && actual.dato.getId() != id) {
+            anterior = actual;
+            actual = actual.siguiente;
+        }
+        if (actual == null) {
+            return false;
+        }
+        if (anterior == null) {
+            inicio = actual.siguiente;        // se elimina el primero
+        } else {
+            anterior.siguiente = actual.siguiente;
+        }
+        if (actual == fin) {
+            fin = anterior;                   // se elimina el ultimo
+        }
+        cantidad--;
+        return true;
     }
 
     @Override
