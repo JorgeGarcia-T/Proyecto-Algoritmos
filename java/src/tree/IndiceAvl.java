@@ -109,4 +109,54 @@ public class IndiceAvl {
     public int cantidad() {
         return cantidad;
     }
+
+    // ---- balanceo ----
+
+    private int alturaDe(Nodo nodo) {
+        return nodo == null ? 0 : nodo.altura;
+    }
+
+    private void actualizarAltura(Nodo nodo) {
+        nodo.altura = 1 + Math.max(alturaDe(nodo.izq), alturaDe(nodo.der));
+    }
+
+    private int factorBalance(Nodo nodo) {
+        return alturaDe(nodo.izq) - alturaDe(nodo.der);
+    }
+
+    private Nodo rebalancear(Nodo nodo) {
+        actualizarAltura(nodo);
+        int factor = factorBalance(nodo);
+        if (factor > 1) {                                   // pesado a la izquierda
+            if (factorBalance(nodo.izq) < 0) {
+                nodo.izq = rotarIzquierda(nodo.izq);        // caso LR
+            }
+            return rotarDerecha(nodo);                      // caso LL
+        }
+        if (factor < -1) {                                  // pesado a la derecha
+            if (factorBalance(nodo.der) > 0) {
+                nodo.der = rotarDerecha(nodo.der);          // caso RL
+            }
+            return rotarIzquierda(nodo);                    // caso RR
+        }
+        return nodo;
+    }
+
+    private Nodo rotarDerecha(Nodo y) {
+        Nodo x = y.izq;
+        y.izq = x.der;
+        x.der = y;
+        actualizarAltura(y);
+        actualizarAltura(x);
+        return x;
+    }
+
+    private Nodo rotarIzquierda(Nodo x) {
+        Nodo y = x.der;
+        x.der = y.izq;
+        y.izq = x;
+        actualizarAltura(x);
+        actualizarAltura(y);
+        return y;
+    }
 }
