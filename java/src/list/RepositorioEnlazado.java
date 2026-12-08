@@ -15,6 +15,7 @@ public class RepositorioEnlazado implements RepositorioMuestras {
     }
 
     private Nodo inicio;
+    private Nodo fin;
     private int cantidad;
 
     @Override
