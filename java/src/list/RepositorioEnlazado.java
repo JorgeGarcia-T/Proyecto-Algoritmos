@@ -22,6 +22,22 @@ public class RepositorioEnlazado implements RepositorioMuestras {
     public void insertar(Muestra m) {
         // TODO pre: m != null y no existe m.getId(); post: cantidad' = cantidad + 1
         throw new UnsupportedOperationException("TODO: insertar");
+        if (m == null) {
+            throw new IllegalArgumentException("La muestra no puede ser null");
+        }
+        if (buscar(m.getId()) != null) {
+            throw new IllegalArgumentException("Ya existe una muestra con id " + m.getId());
+        }
+        Nodo nuevo = new Nodo(m);
+        if (inicio == null) {
+            inicio = nuevo;
+        } else {
+            fin.siguiente = nuevo;
+        }
+        fin = nuevo;
+        cantidad++;
+
+    
     }
 
     @Override
