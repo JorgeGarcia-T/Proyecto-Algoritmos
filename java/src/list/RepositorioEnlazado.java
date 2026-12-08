@@ -34,6 +34,17 @@ public class RepositorioEnlazado implements RepositorioMuestras {
     public Muestra buscar(int id) {
         // TODO recorrer nodos; devolver null si no existe
         throw new UnsupportedOperationException("TODO: buscar");
+        Nodo actual = inicio;
+        while (actual != null) {
+            if (actual.dato.getId() == id) {
+                return actual.dato;
+             }
+             actual = actual.siguiente;
+        }
+        return null;
+        
+
+    
     }
 
     @Override
