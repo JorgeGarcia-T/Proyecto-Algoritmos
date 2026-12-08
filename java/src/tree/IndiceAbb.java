@@ -23,22 +23,32 @@ public class IndiceAbb {
         if (p == null) {
             throw new IllegalArgumentException("La prediccion no puede ser null");
         }
-        raiz = insertar(raiz, p);
-    }
-
-    private Nodo insertar(Nodo nodo, Prediccion p) {
-        if (nodo == null) {
+        int clave = p.getId();
+        if (raiz == null) {
+            raiz = new Nodo(clave, p);
             cantidad++;
-            return new Nodo(p.getId(), p);
+            return;
         }
-        if (p.getId() < nodo.clave) {
-            nodo.izq = insertar(nodo.izq, p);
-        } else if (p.getId() > nodo.clave) {
-            nodo.der = insertar(nodo.der, p);
-        } else {
-            throw new IllegalArgumentException("Ya existe una prediccion con id " + p.getId());
+        Nodo actual = raiz;
+        while (true) {
+            if (clave == actual.clave) {
+                throw new IllegalArgumentException("Ya existe una prediccion con id " + clave);
+            }
+            if (clave < actual.clave) {
+                if (actual.izq == null) {
+                    actual.izq = new Nodo(clave, p);
+                    break;
+                }
+                actual = actual.izq;
+            } else {
+                if (actual.der == null) {
+                    actual.der = new Nodo(clave, p);
+                    break;
+                }
+                actual = actual.der;
+            }
         }
-        return rebalancear(nodo);
+        cantidad++;
     }
 
     public Prediccion buscar(int id) {
@@ -50,7 +60,7 @@ public class IndiceAbb {
             actual = id < actual.clave ? actual.izq : actual.der;
         }
         return null;
-}
+    }
 
     public boolean eliminar(int id) {
         // TODO casos: hoja, un hijo, dos hijos (sucesor inorden)
